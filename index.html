@@ -1,0 +1,1981 @@
+<!-- تنبيه للمستخدم: يرجى تعيين المجلد الفرعي التالي كمساحة عمل نشطة لإدارة هذا المشروع: -->
+<!-- C:\Users\us\.gemini\antigravity\scratch\arabic_cyber_detective -->
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محقق السايبر: عملية درع الحياة | Cyber Detective: Operation LifeShield</title>
+    <style>
+        /* نظام الألوان والتصميم السيبراني */
+        :root {
+            --bg-color: #030803;
+            --panel-bg: rgba(8, 20, 8, 0.9);
+            --border-color: #0f4015;
+            --glow-color: #00ff55;
+            --accent-color: #39ff14;
+            --text-color: #8cffb3;
+            --text-muted: #4e9c64;
+            --error-color: #ff3333;
+            --warning-color: #ffaa00;
+            --font-family: 'Courier New', Courier, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-color) var(--bg-color);
+        }
+
+        /* تخصيص أشرطة التمرير للمتصفح */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--glow-color);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-family);
+            direction: rtl;
+            text-align: right;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* تأثير المسح الشريطي والشاشة القديمة CRT */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.3) 50%), 
+                        linear-gradient(90deg, rgba(0, 255, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 255, 0, 0.03));
+            z-index: 9999;
+            background-size: 100% 4px, 6px 100%;
+            pointer-events: none;
+        }
+
+        /* تأثير الوميض الخفيف للـ CRT */
+        @keyframes flicker {
+            0% { opacity: 0.98; }
+            50% { opacity: 1; }
+            100% { opacity: 0.99; }
+        }
+        .crt-effect {
+            animation: flicker 0.2s infinite;
+        }
+
+        /* واجهة المستخدم الرئيسية */
+        header {
+            background-color: var(--panel-bg);
+            border-bottom: 2px solid var(--border-color);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 0 15px rgba(0, 255, 85, 0.1);
+            z-index: 10;
+        }
+
+        .title-container h1 {
+            font-size: 1.6rem;
+            color: var(--accent-color);
+            text-shadow: 0 0 10px var(--glow-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .system-status {
+            display: flex;
+            gap: 20px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--glow-color);
+            display: inline-block;
+        }
+
+        .status-dot.blink {
+            animation: pulse 1s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+
+        /* أزرار الصوت والمساعدة */
+        .header-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-ctrl {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 5px 12px;
+            cursor: pointer;
+            font-family: var(--font-family);
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-ctrl:hover {
+            background: var(--border-color);
+            color: var(--accent-color);
+            box-shadow: 0 0 8px rgba(0, 255, 85, 0.3);
+        }
+
+        /* نافذة اللعبة الأساسية */
+        .game-layout {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            overflow: hidden;
+        }
+
+        /* الجانب الأيمن: لوحة التحكم والمستودع */
+        .sidebar {
+            background-color: rgba(5, 12, 5, 0.95);
+            border-left: 2px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            padding: 15px;
+            gap: 20px;
+        }
+
+        .sidebar-section {
+            border: 1px solid var(--border-color);
+            background: rgba(0, 10, 0, 0.3);
+            border-radius: 4px;
+            padding: 12px;
+        }
+
+        .section-title {
+            font-size: 0.95rem;
+            color: var(--accent-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* قائمة التنقل */
+        .nav-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            list-style: none;
+        }
+
+        .nav-btn {
+            background: rgba(10, 30, 10, 0.4);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 10px 12px;
+            text-align: right;
+            cursor: pointer;
+            font-family: var(--font-family);
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            width: 100%;
+            border-radius: 3px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: rgba(0, 255, 85, 0.15);
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            box-shadow: 0 0 10px rgba(0, 255, 85, 0.15);
+        }
+
+        .nav-badge {
+            background-color: var(--border-color);
+            color: var(--text-color);
+            font-size: 0.75rem;
+            padding: 2px 6px;
+            border-radius: 8px;
+        }
+
+        /* أدلة ومستودع الأدلة */
+        .evidence-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .evidence-item {
+            background: rgba(15, 40, 15, 0.2);
+            border: 1px dashed var(--border-color);
+            padding: 8px 10px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: all 0.2s ease;
+        }
+
+        .evidence-item:hover {
+            border-color: var(--accent-color);
+            background: rgba(0, 255, 85, 0.05);
+        }
+
+        .evidence-item.unlocked {
+            border-style: solid;
+            border-color: var(--accent-color);
+            background: rgba(0, 255, 85, 0.1);
+        }
+
+        .evidence-empty {
+            color: var(--text-muted);
+            text-align: center;
+            font-style: italic;
+            font-size: 0.8rem;
+            padding: 10px 0;
+        }
+
+        /* الوسط: لوحة العمليات والسيناريو */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-color: rgba(2, 6, 2, 0.98);
+        }
+
+        /* اللوحة العلوية: وصف الغرفة والأحداث تفاعلية */
+        .room-display {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .room-header {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .room-title {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            text-shadow: 0 0 8px rgba(0, 255, 85, 0.2);
+        }
+
+        .room-description {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--text-color);
+            background: rgba(10, 25, 10, 0.3);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 4px;
+        }
+
+        /* العناصر القابلة للفحص */
+        .interactive-elements {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .inspect-card {
+            border: 1px solid var(--border-color);
+            background: rgba(15, 35, 15, 0.3);
+            border-radius: 4px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .inspect-card::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            background: linear-gradient(135deg, rgba(0,255,85,0.08) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .inspect-card:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 255, 85, 0.15);
+        }
+
+        .inspect-card:hover::before {
+            opacity: 1;
+        }
+
+        .inspect-card h4 {
+            color: var(--accent-color);
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .inspect-card p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* واجهة الاستجواب */
+        .interrogation-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            height: 100%;
+        }
+
+        .suspects-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .suspect-tab {
+            border: 1px solid var(--border-color);
+            background: rgba(10, 20, 10, 0.5);
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .suspect-tab:hover, .suspect-tab.active {
+            border-color: var(--accent-color);
+            background: rgba(0, 255, 85, 0.1);
+        }
+
+        .suspect-tab img-placeholder {
+            width: 50px;
+            height: 50px;
+            background: var(--border-color);
+            border-radius: 50%;
+            display: block;
+            margin: 0 auto 8px auto;
+            line-height: 50px;
+            font-size: 1.5rem;
+        }
+
+        .suspect-tab.active h4 {
+            color: var(--accent-color);
+            text-shadow: 0 0 5px var(--glow-color);
+        }
+
+        .dialogue-box {
+            border: 1px solid var(--border-color);
+            background: rgba(5, 15, 5, 0.8);
+            border-radius: 4px;
+            padding: 15px;
+            flex: 1;
+            min-height: 180px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .dialogue-message {
+            margin-bottom: 10px;
+            animation: fadeIn 0.3s ease;
+            line-height: 1.6;
+        }
+
+        .dialogue-message.suspect {
+            color: var(--text-color);
+            border-right: 3px solid var(--accent-color);
+            padding-right: 10px;
+        }
+
+        .dialogue-message.detective {
+            color: #70c5ff;
+            border-right: 3px solid #33a3ff;
+            padding-right: 10px;
+            font-weight: bold;
+        }
+
+        .dialogue-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 12px;
+        }
+
+        .dialogue-opt-btn {
+            background: rgba(15, 30, 15, 0.5);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 8px 12px;
+            text-align: right;
+            cursor: pointer;
+            font-family: var(--font-family);
+            font-size: 0.85rem;
+            border-radius: 3px;
+            transition: all 0.2s ease;
+        }
+
+        .dialogue-opt-btn:hover {
+            border-color: var(--accent-color);
+            background: rgba(0, 255, 85, 0.1);
+        }
+
+        /* مواجهة بالدليل */
+        .evidence-confront-section {
+            border-top: 1px solid var(--border-color);
+            padding-top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .confront-title {
+            font-size: 0.85rem;
+            color: var(--warning-color);
+        }
+
+        .confront-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .confront-btn {
+            background: rgba(255, 170, 0, 0.05);
+            border: 1px dashed var(--warning-color);
+            color: var(--warning-color);
+            padding: 6px 10px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            border-radius: 3px;
+            font-family: var(--font-family);
+            transition: all 0.2s ease;
+        }
+
+        .confront-btn:hover {
+            background: rgba(255, 170, 0, 0.15);
+            border-style: solid;
+        }
+
+        /* لوحة الاستنتاج النهائي */
+        .deduction-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background: rgba(10, 20, 10, 0.4);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 6px;
+        }
+
+        .deduction-form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .deduction-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .deduction-group label {
+            font-size: 0.9rem;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .deduction-group select {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 10px;
+            font-family: var(--font-family);
+            font-size: 0.85rem;
+            border-radius: 4px;
+            outline: none;
+        }
+
+        .deduction-group select:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 8px rgba(0, 255, 85, 0.2);
+        }
+
+        .btn-submit-deduction {
+            background: rgba(0, 255, 85, 0.15);
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 12px;
+            font-family: var(--font-family);
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            box-shadow: 0 0 12px rgba(0, 255, 85, 0.1);
+        }
+
+        .btn-submit-deduction:hover {
+            background: var(--accent-color);
+            color: var(--bg-color);
+            box-shadow: 0 0 20px var(--glow-color);
+        }
+
+        /* سجل الأوامر والعمليات السفلي */
+        .terminal-log {
+            height: 160px;
+            background-color: #020502;
+            border-top: 2px solid var(--border-color);
+            padding: 12px 15px;
+            overflow-y: auto;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column-reverse;
+            gap: 5px;
+        }
+
+        .log-entry {
+            display: flex;
+            gap: 10px;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .log-time {
+            color: var(--text-muted);
+            min-width: 75px;
+        }
+
+        .log-text {
+            word-break: break-all;
+        }
+
+        .log-text.system { color: var(--accent-color); }
+        .log-text.info { color: #33a3ff; }
+        .log-text.warning { color: var(--warning-color); }
+        .log-text.error { color: var(--error-color); }
+
+        /* نافذة المساعدة المنبثقة */
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--bg-color);
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            width: 90%;
+            max-width: 600px;
+            padding: 25px;
+            box-shadow: 0 0 30px rgba(0, 255, 85, 0.25);
+            animation: modalSlide 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            color: var(--accent-color);
+            text-shadow: 0 0 8px rgba(0, 255, 85, 0.2);
+        }
+
+        .modal-body {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .modal-body h3 {
+            color: var(--accent-color);
+            margin: 15px 0 8px 0;
+        }
+
+        .modal-body ul {
+            padding-right: 20px;
+            margin-bottom: 10px;
+        }
+
+        .modal-body li {
+            margin-bottom: 6px;
+        }
+
+        /* نافذة الفحص التفصيلي */
+        .evidence-detail {
+            border: 1px solid var(--border-color);
+            background: rgba(10, 20, 10, 0.5);
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 15px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .evidence-detail.active {
+            display: block;
+        }
+
+        .evidence-detail h3 {
+            color: var(--accent-color);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .evidence-detail-code {
+            background: rgba(0, 5, 0, 0.8);
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            font-family: monospace;
+            font-size: 0.75rem;
+            color: var(--accent-color);
+            overflow-x: auto;
+            direction: ltr;
+            text-align: left;
+            margin: 10px 0;
+            white-space: pre-wrap;
+            border-radius: 3px;
+        }
+
+        /* نافذة الفوز والخسارة */
+        .victory-panel {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .victory-title {
+            font-size: 2.2rem;
+            color: var(--accent-color);
+            text-shadow: 0 0 15px var(--glow-color);
+            margin-bottom: 10px;
+        }
+
+        .victory-desc {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text-color);
+        }
+
+        /* تنبيهات */
+        .toast {
+            position: fixed;
+            bottom: 180px;
+            left: 20px;
+            background: rgba(10, 30, 10, 0.95);
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 12px 20px;
+            border-radius: 4px;
+            box-shadow: 0 0 15px rgba(0, 255, 85, 0.2);
+            z-index: 2000;
+            animation: slideInLeft 0.3s ease, fadeOut 0.3s ease 4.7s forwards;
+            font-size: 0.85rem;
+            direction: rtl;
+        }
+
+        /* الرسوم المتحركة الأساسية */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes modalSlide {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes slideInLeft {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+
+        /* الاستجابة للهواتف المحمولة */
+        @media (max-width: 900px) {
+            .game-layout {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 1fr;
+                height: calc(100vh - 70px);
+            }
+            .sidebar {
+                border-left: none;
+                border-bottom: 2px solid var(--border-color);
+                max-height: 200px;
+            }
+            body {
+                overflow-y: auto;
+                height: auto;
+            }
+            .terminal-log {
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body class="crt-effect">
+
+    <!-- شريط الحالة العلوي -->
+    <header>
+        <div class="title-container">
+            <span class="status-dot blink"></span>
+            <h1>محقق السايبر: عملية درع الحياة</h1>
+        </div>
+        <div class="system-status">
+            <div class="status-item">
+                <span>الجهاز: LifeShield v3</span>
+                <span class="status-dot"></span>
+            </div>
+            <div class="status-item">
+                <span>الاتصال: مشفر AES-256</span>
+            </div>
+            <div class="status-item">
+                <span>الموقع الحاضر:</span>
+                <span id="current-location-status" style="color: var(--accent-color);">المدخل الرئيسي</span>
+            </div>
+        </div>
+        <div class="header-controls">
+            <button class="btn-ctrl" onclick="toggleAudio()" id="audio-toggle">تشغيل الصوت 🔊</button>
+            <button class="btn-ctrl" onclick="showHelp()">دليل المساعدة [F1]</button>
+        </div>
+    </header>
+
+    <!-- الهيكل الرئيسي للعبة -->
+    <div class="game-layout">
+        
+        <!-- الشريط الجانبي: التحكم والمستودع -->
+        <aside class="sidebar">
+            
+            <!-- قائمة التنقل بين الأماكن -->
+            <div class="sidebar-section">
+                <div class="section-title">
+                    <span>التنقل في المنشأة</span>
+                    <span class="nav-badge" id="nav-count">5</span>
+                </div>
+                <nav class="nav-list">
+                    <button class="nav-btn active" onclick="changeRoom('lobby')" id="btn-lobby">
+                        <span>المدخل الرئيسي</span>
+                        <span>📂</span>
+                    </button>
+                    <button class="nav-btn" onclick="changeRoom('hardware')" id="btn-hardware">
+                        <span>مختبر الأجهزة والعتاد</span>
+                        <span>🔧</span>
+                    </button>
+                    <button class="nav-btn" onclick="changeRoom('ai-server')" id="btn-ai-server">
+                        <span>غرفة خوادم الذكاء الاصطناعي</span>
+                        <span>🖥️</span>
+                    </button>
+                    <button class="nav-btn" onclick="changeRoom('security')" id="btn-security">
+                        <span>مكتب الأمن والتحكم</span>
+                        <span>🛡️</span>
+                    </button>
+                    <button class="nav-btn" onclick="changeRoom('devops')" id="btn-devops">
+                        <span>مكتب العمليات والشبكات</span>
+                        <span>🌐</span>
+                    </button>
+                    <button class="nav-btn" onclick="changeRoom('interrogation')" id="btn-interrogation">
+                        <span>غرفة التحقيق (المشتبه بهم)</span>
+                        <span>👥</span>
+                    </button>
+                    <button class="nav-btn" onclick="changeRoom('deduction')" id="btn-deduction" style="border-color: var(--warning-color); color: var(--warning-color);">
+                        <span>لوحة الاستنتاج النهائي</span>
+                        <span>⚠️</span>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- مستودع الأدلة والدلائل المكتشفة -->
+            <div class="sidebar-section">
+                <div class="section-title">
+                    <span>مستودع الأدلة الرقمية</span>
+                </div>
+                <div class="evidence-list" id="evidence-container">
+                    <div class="evidence-empty" id="evidence-empty-msg">لا توجد أدلة مكتشفة بعد. تفحص العناصر في الغرف.</div>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- لوحة السيناريو والعمليات الرئيسية -->
+        <main class="main-content">
+            
+            <!-- لوحة الغرفة التفاعلية -->
+            <div class="room-display" id="room-display-panel">
+                <!-- يتم حقن المحتوى ديناميكياً عبر الجافا سكريبت -->
+            </div>
+
+            <!-- لوحة تفاصيل الدليل عند النقر عليه في المستودع -->
+            <div class="evidence-detail" id="evidence-detail-panel">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <h3 id="evidence-detail-title">تفاصيل الدليل</h3>
+                    <button class="btn-ctrl" onclick="closeEvidenceDetail()">إغلاق ✕</button>
+                </div>
+                <div id="evidence-detail-desc">انقر على دليل لعرض محتوياته وتحليله هنا.</div>
+                <div class="evidence-detail-code" id="evidence-detail-code"></div>
+            </div>
+
+            <!-- سجل الأوامر السفلي -->
+            <div class="terminal-log" id="terminal-log-panel">
+                <!-- يتم تسجيل الأحداث هنا تنازلياً -->
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- نوافذ منبثقة (Modal Overlays) -->
+    
+    <!-- نافذة المساعدة -->
+    <div class="overlay" id="help-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">دليل المحقق الجنائي الرقمي</h2>
+                <button class="btn-ctrl" onclick="closeHelp()">إغلاق ✕</button>
+            </div>
+            <div class="modal-body">
+                <p>مرحباً بك في مجمع <strong>BioMed-X</strong> للهندسة الطبية الحيوية المتقدمة. لقد تعرض نظام التشخيص الطبي الرئيسي <strong>LifeShield v3</strong> للتخريب، مما يهدد حياة آلاف المرضى.</p>
+                
+                <h3>المهمة المطلوبة:</h3>
+                <p>عليك الكشف عن المخرب الرئيسي، وتحديد وسيلة التسلل التي استخدمها، والخطوات الثلاث الدقيقة التي اتبعها لتخريب النظام بالتسلسل الصحيح.</p>
+
+                <h3>طريقة اللعب:</h3>
+                <ul>
+                    <li><strong>التنقل:</strong> استخدم القائمة الجانبية للتنقل بين غرف ومكاتب المنشأة.</li>
+                    <li><strong>البحث والتحقيق:</strong> في كل غرفة، انقر على العناصر التفاعلية لفحصها والحصول على أدلة رقمية للمستودع الخاص بك.</li>
+                    <li><strong>الاستجواب:</strong> انتقل إلى "غرفة التحقيق" لمحادثة المشتبه بهم الأربعة. استخدم خيار <strong>مواجهة بالدليل</strong> لمواجهة المشتبه به بدليل من مستودعك لكسر حُجته واستخلاص شهادات جديدة.</li>
+                    <li><strong>الاستنتاج النهائي:</strong> عندما تجمع كل المعلومات والشهادات، اذهب إلى "لوحة الاستنتاج النهائي" وقدم اتهامك.</li>
+                </ul>
+
+                <h3>ملاحظات هامة:</h3>
+                <ul>
+                    <li>ليس هناك حد للمحاولات أو التفاعلات. يمكنك البحث والتحليل واستجواب أي شخص بلا قيود.</li>
+                    <li>عند كسر حجة غياب أي مشتبه به، قد تحصل على أدلة جديدة غير ملموسة (مثل الشهادات الشفوية).</li>
+                </ul>
+            </div>
+            <div style="text-align: left;">
+                <button class="btn-ctrl" onclick="closeHelp()">بدء المهمة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الفوز النهائي -->
+    <div class="overlay" id="victory-overlay">
+        <div class="modal" style="max-width: 700px; border-color: var(--accent-color); box-shadow: 0 0 35px var(--glow-color);">
+            <div class="victory-panel">
+                <div class="victory-title">🔒 تم فك التشفير واسترجاع النظام!</div>
+                <div class="victory-desc" id="victory-explanation">
+                    <!-- يتم كتابة تفسير الحل الفائز هنا -->
+                </div>
+                <div style="margin-top: 15px;">
+                    <button class="btn-ctrl" style="font-size: 1.1rem; padding: 8px 20px;" onclick="restartGame()">إعادة اللعب من جديد 🔄</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- كود اللعبة الديناميكي بالجافا سكريبت -->
+    <script>
+        // إعدادات الصوت للطرفية والمؤثرات الصوتية
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+        let audioEnabled = false;
+
+        function toggleAudio() {
+            audioEnabled = !audioEnabled;
+            const btn = document.getElementById('audio-toggle');
+            if (audioEnabled) {
+                btn.textContent = 'كتم الصوت 🔇';
+                btn.style.borderColor = 'var(--accent-color)';
+                playSound('success');
+                logToTerminal('تم تفعيل النظام الصوتي للطرفية.', 'info');
+            } else {
+                btn.textContent = 'تشغيل الصوت 🔊';
+                btn.style.borderColor = 'var(--border-color)';
+                logToTerminal('تم كتم النظام الصوتي للطرفية.', 'info');
+            }
+        }
+
+        function playSound(type) {
+            if (!audioEnabled) return;
+            try {
+                if (!audioCtx) audioCtx = new AudioCtx();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(950, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.04);
+                    gain.gain.setValueAtTime(0.015, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.04);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.04);
+                } else if (type === 'success') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(440, audioCtx.currentTime); // A4
+                    osc.frequency.setValueAtTime(554.37, audioCtx.currentTime + 0.08); // C#5
+                    osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.16); // E5
+                    osc.frequency.setValueAtTime(880, audioCtx.currentTime + 0.24); // A5
+                    gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.4);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.4);
+                } else if (type === 'error') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(130, audioCtx.currentTime);
+                    osc.frequency.linearRampToValueAtTime(70, audioCtx.currentTime + 0.3);
+                    gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.3);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.3);
+                } else if (type === 'scan') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(250, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(1000, audioCtx.currentTime + 0.12);
+                    gain.gain.setValueAtTime(0.02, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.12);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.12);
+                }
+            } catch (e) {
+                console.error("Audio Context Error: ", e);
+            }
+        }
+
+        // حالة اللعبة (State Management)
+        let gameState = {
+            currentRoom: 'lobby',
+            unlockedEvidence: [], // قائمة بمعرفات الأدلة المفتوحة
+            currentSuspect: 'tarek', // المشتبه به المحدد حالياً للاستجواب
+            confrontations: { // لتتبع من تم مواجهته بأي دليل لمنع التكرار وفتح حوارات جديدة
+                tarek: {},
+                layla: {},
+                nada: {},
+                youssef: {}
+            },
+            dialogueStates: {
+                tarek: 'init',
+                layla: 'init',
+                nada: 'init',
+                youssef: 'init'
+            }
+        };
+
+        // قاعدة بيانات الأدلة الممكن جمعها
+        const EVIDENCE_DB = {
+            'arduino_bypass': {
+                id: 'arduino_bypass',
+                title: 'مخطط الإشارة للأردوينو (Arduino D5 Bypass)',
+                shortDesc: 'لقطة راسم الإشارة للأردوينو تظهر تزييف النبضات لقناة الحساس D5.',
+                fullDesc: 'عند فحص راسم الإشارة التابع لوحدة الأردوينو المسؤولة عن سلامة العتاد، تبين أنه عند الساعة 21:14 تم إرسال أمر متسلسل مخصص يضع القناة الرقمية D5 في وضع جهد عالٍ مستمر (HIGH). هذا التعديل تم محلياً لتجاوز صمام الأمان الميكانيكي للمريض وتغذية المعالج بقراءات طبيعية وهمية.',
+                code: 'SERIAL_IN >> CMD_OVERRIDE_PIN(5, HIGH);\n// STATUS: SENSOR CUTOFF BYPASSED MANUALLY AT 21:14:02 UTC\n// HARDWARE SAFEGUARDS DEACTIVATED'
+            },
+            'discarded_memo': {
+                id: 'discarded_memo',
+                title: 'مذكرة مسودة تالفة (Discarded Memo)',
+                shortDesc: 'ورقة ممزقة من سلة المهملات مكتوب عليها كود مالي وبيانات بطاقة دخول.',
+                fullDesc: 'مذكرة تم استرجاعها من سلة مهملات المختبر مكتوب عليها بخط اليد:\n"تعطيل تجاوز الأردوينو: D5_BYPASS_ENABLE"\nوفي أسفل الصفحة مكتوب رقم بطاقة الدخول المفقودة للتعمية:\n"البطاقة البديلة المؤقتة: Badge_ID: 4402".\nتحمل الورقة أيضاً توقيعاً مبهماً يبدو كأنه حرف "ي".',
+                code: 'CONFIDENTIAL: PIN CODE FOR HARDWARE BYPASS D5\nID REFERENCE: BADGE_ID_4402\nINITIALS FOUND: Y.M.'
+            },
+            'gpu_temp_log': {
+                id: 'gpu_temp_log',
+                title: 'سجل حرارة المعالج الرسومي (GPU Temp Log)',
+                shortDesc: 'تقرير الأداء الحراري لوحدات معالجة الرسوميات في غرفة الخوادم.',
+                fullDesc: 'سجل المراقبة يظهر ارتفاعاً حاداً ومفاجئاً في حرارة بطاقة الرسوميات رقم 3 في غرفة الخوادم الرئيسية عند الساعة 21:40. يشير هذا إلى تشغيل كود برمجي ثقيل ومكثف استغرق حوالي 5 دقائق، وهو الوقت الكافي لإعادة تعيين أوزان شبكة CNN الطبية.',
+                code: 'Timestamp: 2026-05-24T21:40:11 | GPU_3_TEMP: 84°C (OVERHEAT ALERT)\nProcess ID: 94821 [Python3 -m keras.models.update]\nUser Context: DR_LAYLA_SESSION (Local Client Console IP: 10.0.2.15)'
+            },
+            'suspicious_commit': {
+                id: 'suspicious_commit',
+                title: 'سجل إيداع الكود المشبوه (Suspicious Commit Log)',
+                shortDesc: 'تغيير مشبوه في أوزان شبكة CNN لتشخيص الأورام.',
+                fullDesc: 'سجل Git للمستودع الطبي يوضح إيداع أوزان جديدة للنموذج (weights.h5) مع تغيير الهاش من (d41d8cd9) إلى (86f7e437) عند الساعة 21:45. تم استخدام اسم حساب الدكتورة ليلى، ولكن عنوان IP المرسل هو 10.0.2.15، وهو عنوان طرفية التحكم المركزية في مكتب الأمن، وليس مكتبها الخاص.',
+                code: 'COMMIT_ID: ca820f1b | Author: Dr. Layla <l.k@biomedx.internal>\nDate: 2026-05-24 21:45:30 +0300\nChanged: weights.h5 (MD5: 86f7e437faa5a7fce15d1ddcb9eaeaea)\nCommit Source IP: 10.0.2.15 (Console: SECURITY_MAIN_OFFICE)'
+            },
+            'access_badge_log': {
+                id: 'access_badge_log',
+                title: 'سجل بطاقات الدخول (Access Badge Log)',
+                shortDesc: 'سجلات العبور لغرف المجمع الطبي في ليلة التخريب.',
+                fullDesc: 'سجل البوابات الإلكترونية يوضح دخول حامل البطاقة رقم 4402 (المهندس طارق) إلى مختبر الأجهزة عند الساعة 21:10، ثم دخوله إلى غرفة الخوادم عند الساعة 21:38. طارق يقسم أنه كان في بيته مريضاً وأن بطاقته فُقدت في الصباح.',
+                code: '21:10:05 - Door [Hardware Lab] - Unlocked by Badge: 4402 (Tarek)\n21:38:12 - Door [AI Server Room] - Unlocked by Badge: 4402 (Tarek)\n21:58:30 - Door [Main Exit] - Outbound Badge: 4402 (Tarek)'
+            },
+            'cctv_analysis': {
+                id: 'cctv_analysis',
+                title: 'تحليل كاميرات المراقبة (CCTV Analysis)',
+                shortDesc: 'لقطة كاميرا عند مدخل خوادم الذكاء الاصطناعي.',
+                fullDesc: 'تفحص تسجيلات الكاميرا المخزنة في مكتب الأمن أظهر أن الشخص الذي دخل غرفة الخوادم الساعة 21:37 باستخدام بطاقة طارق (Badge 4402) يرتدي معطفاً طبياً وكمامة سميكة، ولكن قامت خوارزمية تحليل الطول بتقدير طول الشخص بـ 188 سم. المهندس طارق طوله 172 سم فقط، بينما الدكتور يوسف يبلغ طوله 189 سم.',
+                code: 'CCTV SCREENSHOT ANALYTICS:\nTimestamp: 21:37:44 | Camera 04 (Server Room Entrance)\nSubject Height Estimated: 188cm +/- 1.5cm\nSubject Build: Tall, Athletic (Mismatches Badge Owner: Tarek 172cm)'
+            },
+            'webhook_redirect': {
+                id: 'webhook_redirect',
+                title: 'سجل تعديل ويب-هوك n8n (n8n Webhook Edit)',
+                shortDesc: 'تغيير الوجهة التلقائية لتقارير المرضى في نظام n8n.',
+                fullDesc: 'في لوحة تحكم أتمتة n8n بمكتب الشبكات، تبين أن ويب-هوك إرسال التقارير الطبية تم تعديله الساعة 21:52 ليرسل البيانات إلى الخادم الخارجي (http://rogue-server.onion/leak) بدلاً من قاعدة البيانات الداخلية الآمنة. السجل يوضح استخدام مفتاح الإجراءات الرئيسي (Master Override Key).',
+                code: 'n8n WORKFLOW ALTERATION LOG:\nWorkflow: "Patient Diagnostic Reports Dispatcher"\nAction: Webhook URL Changed -> http://rogue-server.onion/leak\nAuthorization: [Master Override Key ID: MOK-7709-SYS-EXEC]\nTimestamp: 21:52:19 UTC'
+            },
+            'external_network_log': {
+                id: 'external_network_log',
+                title: 'سجل حركة الشبكة الخارجية (External Network Log)',
+                shortDesc: 'حركة مرور غريبة متجهة لشبكة Tor.',
+                fullDesc: 'تظهر سجلات مراقبة شبكة منشأة DevOps اتصالاً خارجياً نشطاً ومستقراً بدأ من الساعة 21:55 مع عقدة خروج شبكة البصلة (Tor). يتم شحن دفعات من البيانات الطبية المشفرة والملفات التشخيصية للمرضى إلى الخادم البعيد.',
+                code: 'TRAFFIC MONITOR:\nSource: 10.0.4.5 (n8n Engine Server)\nDestination: [Tor Exit Node Router] -> rogue-server.onion\nBytes Transferred: 840 MB | Status: Active Pipeline'
+            },
+            // أدلة شهادات شفوية تفتح بالاستجواب
+            'tarek_testimony': {
+                id: 'tarek_testimony',
+                title: 'شهادة طارق ضد يوسف (Tarek Testimony)',
+                shortDesc: 'إفادة طارق حول زيارة الدكتور يوسف لمكتبه واختفاء بطاقته.',
+                fullDesc: 'أفاد المهندس طارق بأن الدكتور يوسف زاره في مكتبه صباح يوم التخريب لمناقشة ميزانية معمل العتاد بشكل مفاجئ. وطلب منه إحضار بعض الملفات الورقية والقهوة، مما اضطر طارق لمغادرة المكتب وترك متعلقاته وبطاقة دخوله على الطاولة لمدة 10 دقائق.',
+                code: 'VERBAL TESTIMONY - INTERROGATION ROOM\nWitness: Eng. Tarek (Embedded Systems)\nDetail: Dr. Youssef was alone in Tarek\'s office on 2026-05-24 10:15 AM.\nTarget: Access Card Badge_4402 left on desk.'
+            },
+            'ip_linked_youssef': {
+                id: 'ip_linked_youssef',
+                title: 'ربط عنوان الشبكة بمفتاح يوسف (Network IP Linked to Youssef Key)',
+                shortDesc: 'إفادة ليلى بربط المصدر المجهول للتسميم بمفتاح الأمن الخاص بالمدير.',
+                fullDesc: 'أكدت الدكتورة ليلى أن الكود المسمم للنموذج تم دفعه من العنوان 10.0.2.15 (مكتب الأمن). وتضيف أن مكتب الأمن يغلق بأقفال ذكية في الليل، والمفتاح الفعلي الوحيد الذي يتجاوز النظام ويسمح بالدخول ليلاً يملكه المدير الطبي الدكتور يوسف فقط لأغراض الطوارئ الأمنية.',
+                code: 'VERBAL TESTIMONY - INTERROGATION ROOM\nWitness: Dr. Layla (Lead Data Scientist)\nDetail: Security office console (10.0.2.15) requires physical key access.\nOnly Dr. Youssef has the master override physical key for the security room.'
+            },
+            'master_key_fingerprint': {
+                id: 'master_key_fingerprint',
+                title: 'بصمة المفتاح الرئيسي (Master Key Fingerprint)',
+                shortDesc: 'شهادة ندى عن قفل الخزنة البيومترية الخاص بمفتاح الماستر.',
+                fullDesc: 'أكدت المهندسة ندى أن مفتاح الإدارة الرئيسي (Master Override Key) المستخدم لتغيير مسار ويب-هوك n8n مخزن في خزنة حديدية مغلقة ببصمة اليد الخاصة بالدكتور يوسف شخصياً في مكتبه، ولا يمكن استخراج المفتاح إلا بموافقته البيومترية الحية.',
+                code: 'VERBAL TESTIMONY - INTERROGATION ROOM\nWitness: Eng. Nada (DevOps)\nDetail: Master Override Key is stored in biometric vault inside Director\'s office.\nVault requires physical fingerprint scan of Dr. Youssef.'
+            }
+        };
+
+        // معلومات وأماكن المنشأة
+        const ROOMS_DB = {
+            'lobby': {
+                title: 'المدخل الرئيسي والمكتب الاستقبالي',
+                description: 'مدخل مجمع BioMed-X الطبي المتطور. الجو مشحون بالتوتر بعد اكتشاف الخلل في نظام تشخيص الأورام الذي كاد أن يودي بحياة مريض صباح اليوم. هنا تتوزع الممرات إلى المختبرات وغرفة خادم التحكم المركزي. أمامك لوحة المراقبة الرئيسية للمجمع.',
+                inspectables: [
+                    {
+                        id: 'status_board',
+                        title: 'شاشة الحالة العامة لنظام LifeShield',
+                        short: 'تفحص شاشة المراقبة والنظام الطبي المنهار.',
+                        desc: 'الشاشة تومض باللون الأحمر: "تنبيه خطر: خطأ في مطابقة التوقعات الطبية! قراءات مستشعر التنفس مستقرة بشكل غير منطقي (تجاوز الأردوينو). سلامة نموذج الكشف عن الأورام مشكوك فيها (نسبة ثقة ضعيفة). البيانات لا تتدفق لقاعدة البيانات الداخلية (فقدان الاتصال بالويب-هوك)".'
+                    },
+                    {
+                        id: 'lobby_directory',
+                        title: 'دليل مكاتب المنشأة المطبوع',
+                        short: 'مخطط يعرض مناصب العاملين في هذا الطابق.',
+                        desc: 'الدليل يشير إلى المناصب التالية:\n- المهندس طارق: رئيس قسم الأنظمة المدمجة والمتحكمات.\n- الدكتورة ليلى: مديرة معمل أبحاث الذكاء الاصطناعي.\n- المهندسة ندى: المسؤولة عن شبكات البيانات والـ DevOps.\n- الدكتور يوسف: المدير الطبي التنفيذي ورئيس اللجنة التوجيهية.'
+                    }
+                ]
+            },
+            'hardware': {
+                title: 'مختبر الأجهزة والعتاد (Hardware Lab)',
+                description: 'المعمل مليء بالأسلاك ولوحات التجارب الإلكترونية، وأجهزة قياس الجهد وراسمات الإشارة (Oscilloscope). هنا يتم اختبار ودمج متحكمات الأردوينو التي تقرأ البيانات الطبية الحية من الحساسات المركبة في أجساد المرضى وتمررها لنموذج الذكاء الاصطناعي.',
+                inspectables: [
+                    {
+                        id: 'oscilloscope',
+                        title: 'جهاز راسم الإشارة (Oscilloscope)',
+                        short: 'تفحص قراءات راسم الإشارة الموصول بلوحة اختبار LifeShield.',
+                        desc: 'شاشة راسم الإشارة تعرض نبضات إلكترونية مربعة غير منتظمة على المدخل D5 الموصول بالحساس الحيوي. يتبين أن هناك أمراً خارجياً أرسل عبر الواجهة المتسلسلة لفرض حالة استقرار وهمية.',
+                        unlocksEvidence: 'arduino_bypass'
+                    },
+                    {
+                        id: 'hardware_bin',
+                        title: 'سلة المهملات بجانب مكتب المهندس طارق',
+                        short: 'البحث عن أي قصاصات ورقية أو متعلقات مهملة.',
+                        desc: 'في قاع سلة المهملات، تجد ورقة ممزقة من دفتر ملاحظات ملقاة بعناية. قمت بجمعها وتصفيتها لتجد الكود السري لتجاوز الحساس ورقماً مشبوهاً لبطاقة دخول مفقودة.',
+                        unlocksEvidence: 'discarded_memo'
+                    },
+                    {
+                        id: 'arduino_board',
+                        title: 'لوحة الأردوينو المدمجة للتشخيص',
+                        short: 'التحقق الفيزيائي من التوصيلات وشرائح اللوحة.',
+                        desc: 'لوحة الأردوينو تبدو سليمة خارجياً، لكن مصباح الحالة الخاص بالقناة الرقمية الخامسة D5 يضيء بلون أخضر مستمر مما يدل على تفعيل وضع التجاوز الإلكتروني قسراً لتزييف حالة المريض الحية.'
+                    }
+                ]
+            },
+            'ai-server': {
+                title: 'غرفة خوادم الذكاء الاصطناعي (AI Server Room)',
+                description: 'الهواء بارد للغاية هنا، وأصوات مراوح الخوادم مرتفعة جداً. في هذه الغرفة يربض الخادم العملاق الذي يقوم بتشغيل نموذج الشبكة العصبية التلافيفية (CNN) لتصنيف صور الأشعة الطبية والأورام وتحديد نسبة خطورة المرضى.',
+                inspectables: [
+                    {
+                        id: 'gpu_rack',
+                        title: 'خزانة المعالجات الرسومية (GPU Server Rack)',
+                        short: 'تفحص لوحة درجات الحرارة ومسؤول العمليات الحالي.',
+                        desc: 'بفحص سجل أداء البطاقات، يظهر بوضوح أن خادم التدريب الرئيسي تعرض لحمل عمل ثقيل مفاجئ ليلة البارحة عند الساعة 21:40، وارتفعت حرارة البطاقات بشكل غير طبيعي لتشغيل عملية استبدال سريعة لأوزان النموذج الطبي.',
+                        unlocksEvidence: 'gpu_temp_log'
+                    },
+                    {
+                        id: 'git_console',
+                        title: 'شاشة إدارة الكود والتحكم (Deployment Console)',
+                        short: 'تصفح آخر عمليات التحديث وإيداع أوزان النموذج.',
+                        desc: 'سجل النسخ الاحتياطية وإيداع الكود يوضح تغيير أوزان النموذج باسم الدكتورة ليلى، ولكن عند تتبع مصدر الاتصال بالخادم، يتبين أن الرفع لم يتم من مكتبها، بل من جهاز تحكم في شبكة الأمن الداخلية بمصادقة أمنية مجهولة.',
+                        unlocksEvidence: 'suspicious_commit'
+                    }
+                ]
+            },
+            'security': {
+                title: 'مكتب الأمن والتحكم (Security Office)',
+                description: 'مكتب ضيق مغلق بأبواب مؤمنة، يحتوي على أجهزة تسجيل فيديو كاميرات المراقبة، ولوحة تتبع فتح وإغلاق بوابات المجمع الطبي بالبطاقات الإلكترونية الحيوية. هناك محطة عمل رئيسية تومض باللون الأخضر.',
+                inspectables: [
+                    {
+                        id: 'badge_terminal',
+                        title: 'جهاز مراقبة بطاقات الدخول (Badge Access Logs)',
+                        short: 'الاستعلام عن الحركات المسجلة للبطاقات ليلة البارحة.',
+                        desc: 'سجل البوابة يؤكد عبور بطاقة المهندس طارق للدخول إلى معمل العتاد ثم غرفة الخوادم الطبية في التوقيت الحرج للتخريب، بالرغم من تأكيده القاطع بأنه كان نائماً في منزله بسبب حمى شديدة.',
+                        unlocksEvidence: 'access_badge_log'
+                    },
+                    {
+                        id: 'cctv_logs',
+                        title: 'خادم كاميرات المراقبة (CCTV Storage Servers)',
+                        short: 'استرجاع تسجيل الكاميرا للغرفة رقم 4 ليلة أمس.',
+                        desc: 'تُظهر الكاميرا شخصاً ضخم الجثة يرتدي المعطف الطبي الكامل مع كمامة يحجب ملامحه تماماً، يتسلل إلى غرفة الخوادم الطبية بالتزامن مع دخول بطاقة طارق المفقودة. خوارزمية تحليل القوام أظهرت تبايناً شاسعاً بين طول طارق وطول المتسلل.',
+                        unlocksEvidence: 'cctv_analysis'
+                    }
+                ]
+            },
+            'devops': {
+                title: 'مكتب العمليات والشبكات (DevOps Workstation)',
+                description: 'مكتب مليء بشاشات تتبع مسار البيانات وأدوات الأتمتة والربط. هنا يتم إدارة مسار تدفق النتائج الطبية لتقارير المرضى من الخوادم إلى السجلات الصحية عبر منصة الأتمتة الذكية n8n.',
+                inspectables: [
+                    {
+                        id: 'n8n_flow',
+                        title: 'لوحة تحكم منصة n8n للأتمتة',
+                        short: 'التحقق من كتل الربط البرمجية (Webhook Configuration).',
+                        desc: 'بالدخول إلى إعدادات تدفق تقارير المرضى، يتبين أن الويب-هوك الذي يوجه التقارير الطبية قد تم اختراقه وتوجيهه بالكامل إلى خادم ويب خارجي يعمل في شبكة غامضة (Tor). التعديل محمي ومصادق بمفتاح الإدارة الرئيسي.',
+                        unlocksEvidence: 'webhook_redirect'
+                    },
+                    {
+                        id: 'traffic_monitor',
+                        title: 'مراقب حركة مرور الشبكة الحية',
+                        short: 'تفحص قنوات الاتصال النشطة بالإنترنت الخارجي.',
+                        desc: 'حركة البيانات تظهر تسريباً ضخماً ومستمراً للملفات الطبية المشفرة والتقارير متجهاً إلى عنوان خادم خارجي مريب، والعملية بدأت مباشرة بعد تعديل إعدادات n8n.',
+                        unlocksEvidence: 'external_network_log'
+                    }
+                ]
+            }
+        };
+
+        // قاعدة بيانات المشتبه بهم والاستجواب
+        const SUSPECTS_DB = {
+            'tarek': {
+                name: 'المهندس طارق',
+                role: 'مهندس الأنظمة المدمجة والعتاد',
+                avatar: '🔧 🧔',
+                dialogues: {
+                    'init': {
+                        text: 'أقسم لك يا حضرة المحقق، لم أغادر منزلي ليلة البارحة! كنت أعاني من حمى شديدة والتهاب رئوي، وهناك إفادة طبية من طبيبي تؤكد ذلك. لا أفهم كيف دخل أحدهم باستخدام بطاقتي!',
+                        options: [
+                            { text: 'لماذا تبدو لوحة الأردوينو الخاصة بالحساس D5 معدلة لتجاهل قراءات المرضى؟', target: 'about_arduino' },
+                            { text: 'هل تذكر أين تركت بطاقتك الإلكترونية لآخر مرة؟', target: 'about_badge' }
+                        ]
+                    },
+                    'about_arduino': {
+                        text: 'لوحة الأردوينو صممتها بنفسي، وتجاوز الحساس عبر القناة D5 يحتاج إلى كود مخصص لا يعرفه إلا المتخصصين بالقسم، أو ربما شخص سرق كود التفعيل من مكتبي الخاص.',
+                        options: [
+                            { text: 'سأستمر بالبحث والعودة إليك لاحقاً.', target: 'init' }
+                        ]
+                    },
+                    'about_badge': {
+                        text: 'آخر مرة رأيت فيها بطاقتي كانت صباح أمس، كانت موضوعة على مكتبي في معمل العتاد الطبية، ثم اختفت فجأة وظننت أنني أوقعتها في السيارة أو الممر.',
+                        options: [
+                            { text: 'سأستمر بالبحث والعودة إليك لاحقاً.', target: 'init' }
+                        ]
+                    },
+                    // يفتح بعد مواجهته ببطاقة الدخول المفقودة
+                    'confronted_badge': {
+                        text: 'يا إلهي! سجل الدخول يظهر أن بطاقتي استخدمت للدخول في الساعة 21:10؟ هذا يثبت أن أحداً سرقها من مكتبي! انتظر... تذكرت شيئاً! الدكتور يوسف، المدير الطبي، زارني صباح أمس في مكتبي لمناقشة ميزانية القسم بشكل مفاجئ وطلب مني جلب ملفات وقهوة من الممر، وتركت بطاقتي على المكتب لأكثر من 10 دقائق وحيداً معه!',
+                        options: [
+                            { text: 'هذه معلومة هامة جداً يا طارق. سأتحقق من الدكتور يوسف.', target: 'init' }
+                        ]
+                    }
+                }
+            },
+            'layla': {
+                name: 'الدكتورة ليلى',
+                role: 'كبيرة علماء البيانات والذكاء الاصطناعي',
+                avatar: '🖥️ 👩‍🔬',
+                dialogues: {
+                    'init': {
+                        text: 'أهلاً بك يا محقق. تدمير أوزان شبكة CNN الطبية هو ضربة قاضية لعملنا لسنوات! النموذج كان قادراً على تشخيص الأورام بدقة 98%، والآن تم تسميم الأوزان ليعطي تشخيصات خاطئة تؤدي لوفاة المرضى. كيف أساعدك؟',
+                        options: [
+                            { text: 'من لديه صلاحية الوصول لكود تدريب نموذج الـ CNN؟', target: 'about_cnn' },
+                            { text: 'أين كنتِ ليلة البارحة أثناء تعديل الأوزان في الساعة 21:40؟', target: 'about_alibi' }
+                        ]
+                    },
+                    'about_cnn': {
+                        text: 'أنا والمهندس طارق قمنا بتطوير النموذج، ولكن ملف الأوزان النهائي مخزن على خادم آمن ومحمي بكلمات مرور سرية، والوصول المباشر له يتطلب الاتصال بشبكة المنشأة الداخلية.',
+                        options: [
+                            { text: 'سأستمر بالبحث في خوادم الذكاء الاصطناعي.', target: 'init' }
+                        ]
+                    },
+                    'about_alibi': {
+                        text: 'كنت في منزلي أتابع تدريب نموذج آخر عن بعد عبر اتصالي الشخصي الآمن بالخادم المنزلي (Home Server). ولم أجرِ أي تعديل على أوزان LifeShield.',
+                        options: [
+                            { text: 'حسناً، سأتحقق من السجلات.', target: 'init' }
+                        ]
+                    },
+                    // يفتح بعد مواجهتها بسجل الكود المشبوه
+                    'confronted_commit': {
+                        text: 'ماذا تقول؟! إيداع الكود المسمم يحمل توقيع حسابي الشخصي ولكن تم دفعه من العنوان 10.0.2.15؟! هذا مستحيل! عنوان منزلي يبدأ دائماً بـ 192.168.x.x، أما العنوان 10.0.2.15 فهو مخصص حصرياً للطرفية المركزية داخل مكتب الأمن الرئيسي المغلق! لا أحد يستطيع الدخول لمكتب الأمن ليلاً وتفعيل تلك الطرفية إلا إذا كان يملك مفتاح الطوارئ الرئيسي للمبنى... والذي لا يملكه سوى الدكتور يوسف نفسه!',
+                        options: [
+                            { text: 'إذن الدكتور يوسف يملك مفتاح الأمن الرئيسي؟ هذا يفسر الكثير.', target: 'init' }
+                        ]
+                    }
+                }
+            },
+            'nada': {
+                name: 'المهندسة ندى',
+                role: 'مهندسة العمليات والشبكات (DevOps)',
+                avatar: '🌐 👩‍💻',
+                dialogues: {
+                    'init': {
+                        text: 'النظام كان مستقراً تماماً حتى البارحة. وفجأة تم تغيير مسارات تدفق البيانات في منصة n8n. لست مسؤولة عن هذا الاختراق، أنا أقوم بمراقبة خطوط الأنابيب فقط للتأكد من وصولها للمستشفى.',
+                        options: [
+                            { text: 'من يستطيع تعديل مسار ويب-هوك n8n وتوجيهه لخارج المنشأة؟', target: 'about_webhook' },
+                            { text: 'ألا يمكن تغيير هذه الإعدادات عن بعد دون دخول مكاتب DevOps؟', target: 'about_remote' }
+                        ]
+                    },
+                    'about_webhook': {
+                        text: 'لتعديل مسار الويب-هوك وإرسال البيانات للإنترنت الخارجي، يتطلب الأمر استخدام مفتاح الإدارة الرئيسي الفائق للمنشأة (Master Override Key). هذا المفتاح سري جداً ومحمي بطبقة تشفير قوية.',
+                        options: [
+                            { text: 'سأواصل التحقيق في سجلات الشبكة.', target: 'init' }
+                        ]
+                    },
+                    'about_remote': {
+                        text: 'لا، نظام DevOps المخصص لمؤشرات المرضى معزول عن الإنترنت الخارجي تماماً لأسباب تتعلق بخصوصية بيانات المرضى المعتمدة دولياً. التعديل يجب أن يحدث من داخل المجمع الطبي.',
+                        options: [
+                            { text: 'حسناً، سأفحص الأجهزة المحلية.', target: 'init' }
+                        ]
+                    },
+                    // يفتح بعد مواجهتها بتعديل ويب-هوك n8n
+                    'confronted_webhook': {
+                        text: 'لقد استخدم الجاني بالفعل مفتاح الإدارة الرئيسي (Master Override Key) لتمرير التغيير في الساعة 21:52! هذا مفتاح غير مخزن رقمياً على أي خادم شبكي؛ إنه مفتاح فيزيائي ذكي مخزن داخل الخزنة الحديدية البيومترية المؤمنة داخل مكتب المدير الطبي الدكتور يوسف! وهذه الخزنة لا تفتح إطلاقاً إلا ببصمة يده الحية شخصياً! لا توجد طريقة لتسريب هذا المفتاح دون موافقة وبصمة يوسف!',
+                        options: [
+                            { text: 'بصمة يوسف الحية هي الطريقة الوحيدة لاستخراج المفتاح? ممتاز.', target: 'init' }
+                        ]
+                    }
+                }
+            },
+            'youssef': {
+                name: 'الدكتور يوسف',
+                role: 'المدير الطبي التنفيذي للمجمع',
+                avatar: '🏥 👨‍⚕️',
+                dialogues: {
+                    'init': {
+                        text: 'مرحباً بك يا حضرة المحقق. نحن نواجه كارثة حقيقية. هدفي الأول والوحيد هو حماية المرضى وسمعة هذا الصرح الطبي المتقدم. أنا طبيب وإداري، ولا أفقه شيئاً في لغات البرمجة وتفاصيل الشبكات المعقدة التي يتحدث عنها المهندسون هنا. آمل أن تقبض على الجاني بسرعة.',
+                        options: [
+                            { text: 'أين كنت ليلة البارحة أثناء حدوث عملية التخريب؟', target: 'about_alibi' },
+                            { text: 'بصفتك المدير الطبي، هل تملك صلاحيات شاملة لكل الأجهزة؟', target: 'about_access' }
+                        ]
+                    },
+                    'about_alibi': {
+                        text: 'كنت متواجداً في مكتبي بالطابق العلوي حتى وقت متأخر للتحضير لاجتماع المانحين والشركاء السنوي، ولم أغادر مكتبي إلا للذهاب للبيت حوالي الساعة العاشرة والربع ليلاً.',
+                        options: [
+                            { text: 'سأستكمل مراجعة الأدلة.', target: 'init' }
+                        ]
+                    },
+                    'about_access': {
+                        text: 'لدي صلاحيات إدارية ومالية وتوقيع العقود، لكنني لا أملك الحسابات التقنية لخوادم الذكاء الاصطناعي أو برمجيات DevOps. هذه الأمور متروكة بالكامل لليلى وندى.',
+                        options: [
+                            { text: 'سأتحقق من ذلك.', target: 'init' }
+                        ]
+                    },
+                    // خيارات مواجهة تفتح تباعاً بحسب الأدلة
+                    'confronted_testimony': {
+                        text: 'هذا ادعاء باطل من طارق! نعم زرت مكتبه لعدة دقائق لمناقشة ميزانية أجهزة المعمل، لكنني لم ألمس بطاقته الشخصية. إنه يحاول إلقاء التهمة عليّ ليهرب من مسؤوليته عن إهمال بطاقته التي سهلت التخريب!',
+                        options: [
+                            { text: 'سنرى ما تكشفه باقي الأدلة المادية.', target: 'init' }
+                        ]
+                    },
+                    'confronted_cctv': {
+                        text: 'هذا هذيان! كاميرات المراقبة تظهر طيف شخص يرتدي معطفاً طبيعياً وكمامة. نحن جميعاً نرتدي ذلك في المنشأة! وتحديد الطول بنحو 188 سم ليس دليلاً هندسياً دقيقاً، فالزاوية والانكسار الضوئي يغيران نسب الأطوال دائماً. هذا تلاعب بالقرائن!',
+                        options: [
+                            { text: 'تحليل الكاميرات تم باستخدام الذكاء الاصطناعي الموثوق، وسنربطه ببقية الأدلة.', target: 'init' }
+                        ]
+                    },
+                    'confronted_fingerprint': {
+                        text: '(يبدو متوتراً جداً ويمسح جبينه بنبرة غاضبة) الخزنة البيومترية؟ نعم، المفتاح الرئيسي محفوظ هناك. ولكن ربما تعرضت الخزنة للاختراق أو قام أحدهم بنسخ بصمتي بطريقة ما! هذا ملفق! أنا المدير التنفيذي وتخريب النظام يضر بمصالحي المالية والمهنية في المقام الأول!',
+                        options: [
+                            { text: 'سنعرف الحقيقة قريباً عندما تكتمل تفاصيل استنتاجنا.', target: 'init' }
+                        ]
+                    }
+                }
+            }
+        };
+
+        // دالة بدء اللعبة
+        window.onload = function() {
+            logToTerminal("بدء تشغيل نظام التحقيق الرقمي LifeShield Security Console v1.0.0...", "system");
+            logToTerminal("تم رصد محاولة sabotage للنظام الطبي الحيوي. العتاد معطل، الذكاء الاصطناعي مسمم، الشبكة مخترقة.", "warning");
+            logToTerminal("الرجاء التنقل في الغرف للبحث عن أدلة واستجواب المتهمين لفك لغز الجريمة.", "info");
+            
+            // فتح شاشة المساعدة في البداية تلقائياً
+            showHelp();
+            // تحديث واجهة الغرفة الافتراضية
+            updateRoomUI();
+            updateEvidenceUI();
+        };
+
+        // دالة لعرض رسائل الطرفية التخيلية في الأسفل
+        function logToTerminal(text, type = "info") {
+            const panel = document.getElementById('terminal-log-panel');
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            
+            const now = new Date();
+            const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+            
+            entry.innerHTML = `
+                <span class="log-time">[${timeStr}]</span>
+                <span class="log-text ${type}">» ${text}</span>
+            `;
+            
+            panel.insertBefore(entry, panel.firstChild);
+            playSound('click');
+        }
+
+        // تغيير الغرفة الحالية
+        function changeRoom(roomId) {
+            // إزالة التحديد النشط من القائمة الجانبية
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => btn.classList.remove('active'));
+            
+            // إضافة التحديد للزر الحالي
+            const activeBtn = document.getElementById(`btn-${roomId}`);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            gameState.currentRoom = roomId;
+            
+            // تحديث شريط العنوان للحالة الحالية
+            const locStatus = document.getElementById('current-location-status');
+            if (roomId === 'lobby') locStatus.textContent = 'المدخل الرئيسي';
+            else if (roomId === 'hardware') locStatus.textContent = 'مختبر العتاد';
+            else if (roomId === 'ai-server') locStatus.textContent = 'غرفة خوادم AI';
+            else if (roomId === 'security') locStatus.textContent = 'مكتب الأمن';
+            else if (roomId === 'devops') locStatus.textContent = 'مكتب DevOps';
+            else if (roomId === 'interrogation') locStatus.textContent = 'غرفة التحقيق';
+            else if (roomId === 'deduction') locStatus.textContent = 'لوحة الاستنتاج';
+
+            logToTerminal(`تم الدخول إلى: ${locStatus.textContent}`, "info");
+            playSound('scan');
+            
+            updateRoomUI();
+        }
+
+        // تحديث محتوى الغرفة التفاعلي في لوحة العرض
+        function updateRoomUI() {
+            const panel = document.getElementById('room-display-panel');
+            const roomId = gameState.currentRoom;
+
+            // إذا كان المستخدم في غرفة التحقيق (الاستجواب)
+            if (roomId === 'interrogation') {
+                renderInterrogationRoom(panel);
+                return;
+            }
+
+            // إذا كان المستخدم في لوحة الاستنتاج النهائي
+            if (roomId === 'deduction') {
+                renderDeductionRoom(panel);
+                return;
+            }
+
+            // للغرف الاستكشافية العادية
+            const roomData = ROOMS_DB[roomId];
+            if (!roomData) return;
+
+            let inspectablesHtml = '';
+            roomData.inspectables.forEach(item => {
+                inspectablesHtml += `
+                    <div class="inspect-card" onclick="inspectElement('${roomId}', '${item.id}')">
+                        <h4>🔍 ${item.title}</h4>
+                        <p>${item.short}</p>
+                    </div>
+                `;
+            });
+
+            panel.innerHTML = `
+                <div class="room-header">
+                    <h2 class="room-title">📍 ${roomData.title}</h2>
+                </div>
+                <div class="room-description">
+                    ${roomData.description}
+                </div>
+                <h3 style="color: var(--accent-color); margin-top: 10px;">عناصر قابلة للفحص والتحليل:</h3>
+                <div class="interactive-elements">
+                    ${inspectablesHtml}
+                </div>
+            `;
+        }
+
+        // فحص عنصر محدد داخل الغرفة
+        function inspectElement(roomId, itemId) {
+            const room = ROOMS_DB[roomId];
+            if (!room) return;
+            
+            const element = room.inspectables.find(i => i.id === itemId);
+            if (!element) return;
+
+            logToTerminal(`فحص: ${element.title}...`, "info");
+            
+            // تحقق من وجود دليل غير مقفل
+            if (element.unlocksEvidence && !gameState.unlockedEvidence.includes(element.unlocksEvidence)) {
+                gameState.unlockedEvidence.push(element.unlocksEvidence);
+                const ev = EVIDENCE_DB[element.unlocksEvidence];
+                logToTerminal(`أثر جديد مكتشف! تم إضافة [${ev.title}] إلى مستودع الأدلة الرقمية.`, "system");
+                showToast(`💾 تم العثور على دليل: ${ev.title}`);
+                playSound('success');
+                updateEvidenceUI();
+            }
+
+            // تحديث الواجهة لعرض تفاصيل الفحص
+            const panel = document.getElementById('room-display-panel');
+            // احتفظ بوصف الغرفة والعناصر وأضف صندوقاً يعرض تفاصيل الفحص الحالي
+            let inspectablesHtml = '';
+            room.inspectables.forEach(item => {
+                inspectablesHtml += `
+                    <div class="inspect-card ${item.id === itemId ? 'active' : ''}" onclick="inspectElement('${roomId}', '${item.id}')" style="${item.id === itemId ? 'border-color: var(--accent-color); background: rgba(0, 255, 85, 0.1);' : ''}">
+                        <h4>🔍 ${item.title}</h4>
+                        <p>${item.short}</p>
+                    </div>
+                `;
+            });
+
+            panel.innerHTML = `
+                <div class="room-header">
+                    <h2 class="room-title">📍 ${room.title}</h2>
+                </div>
+                <div class="room-description">
+                    ${room.description}
+                </div>
+                
+                <div style="border: 2px solid var(--accent-color); background: rgba(0, 255, 85, 0.05); padding: 15px; border-radius: 4px; margin: 15px 0; animation: fadeIn 0.3s ease;">
+                    <h4 style="color: var(--accent-color); margin-bottom: 8px;">📟 تقرير تحليل المحقق: ${element.title}</h4>
+                    <p style="font-size: 0.95rem; line-height: 1.6; white-space: pre-line;">${element.desc}</p>
+                    ${element.unlocksEvidence ? `<p style="color: var(--warning-color); font-size: 0.85rem; margin-top: 10px; font-weight: bold;">⚠️ تم نقل الدليل الرقمي المستخرج إلى مستودع الأدلة الخاص بك.</p>` : ''}
+                </div>
+
+                <h3 style="color: var(--accent-color); margin-top: 10px;">عناصر قابلة للفحص والتحليل:</h3>
+                <div class="interactive-elements">
+                    ${inspectablesHtml}
+                </div>
+            `;
+        }
+
+        // عرض مستودع الأدلة الجانبي
+        function updateEvidenceUI() {
+            const container = document.getElementById('evidence-container');
+            const countBadge = document.getElementById('nav-count');
+            
+            // تحديث عدد الأدلة الإجمالي المعروض
+            countBadge.textContent = gameState.unlockedEvidence.length;
+
+            if (gameState.unlockedEvidence.length === 0) {
+                container.innerHTML = `<div class="evidence-empty" id="evidence-empty-msg">لا توجد أدلة مكتشفة بعد. تفحص العناصر في الغرف.</div>`;
+                return;
+            }
+
+            let html = '';
+            gameState.unlockedEvidence.forEach(evId => {
+                const ev = EVIDENCE_DB[evId];
+                if (ev) {
+                    html += `
+                        <div class="evidence-item unlocked" onclick="viewEvidenceDetail('${evId}')">
+                            <strong>📄 ${ev.title}</strong>
+                            <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">${ev.shortDesc}</p>
+                        </div>
+                    `;
+                }
+            });
+            container.innerHTML = html;
+        }
+
+        // تفاصيل الدليل الرقمي
+        function viewEvidenceDetail(evId) {
+            const ev = EVIDENCE_DB[evId];
+            if (!ev) return;
+
+            const detailPanel = document.getElementById('evidence-detail-panel');
+            const title = document.getElementById('evidence-detail-title');
+            const desc = document.getElementById('evidence-detail-desc');
+            const code = document.getElementById('evidence-detail-code');
+
+            title.textContent = ev.title;
+            desc.innerHTML = `<p style="font-size: 0.9rem; line-height: 1.6;">${ev.fullDesc}</p>`;
+            
+            if (ev.code) {
+                code.style.display = 'block';
+                code.textContent = ev.code;
+            } else {
+                code.style.display = 'none';
+            }
+
+            detailPanel.classList.add('active');
+            logToTerminal(`قراءة وتحليل الدليل: ${ev.title}`, "info");
+            playSound('click');
+        }
+
+        function closeEvidenceDetail() {
+            document.getElementById('evidence-detail-panel').classList.remove('active');
+        }
+
+        // نظام استجواب المشتبه بهم
+        function renderInterrogationRoom(panel) {
+            const suspectData = SUSPECTS_DB[gameState.currentSuspect];
+            
+            // بناء تبويبات المشتبه بهم
+            let tabsHtml = '';
+            Object.keys(SUSPECTS_DB).forEach(key => {
+                const s = SUSPECTS_DB[key];
+                const isActive = key === gameState.currentSuspect;
+                tabsHtml += `
+                    <div class="suspect-tab ${isActive ? 'active' : ''}" onclick="selectSuspect('${key}')">
+                        <div style="font-size: 1.8rem; margin-bottom: 5px;">${s.avatar}</div>
+                        <h4>${s.name}</h4>
+                        <span style="font-size: 0.7rem; color: var(--text-muted);">${s.role}</span>
+                    </div>
+                `;
+            });
+
+            // بناء صندوق الحوار
+            const activeState = gameState.dialogueStates[gameState.currentSuspect];
+            const activeDialogue = suspectData.dialogues[activeState] || suspectData.dialogues['init'];
+
+            let dialogueHtml = `
+                <div class="dialogue-message suspect">
+                    <strong>${suspectData.name} (${suspectData.role}):</strong><br>
+                    "${activeDialogue.text}"
+                </div>
+            `;
+
+            // خيارات الحوار المتاحة
+            let optionsHtml = '';
+            activeDialogue.options.forEach(opt => {
+                optionsHtml += `
+                    <button class="dialogue-opt-btn" onclick="selectDialogueOption('${opt.target}')">
+                        💬 ${opt.text}
+                    </button>
+                `;
+            });
+
+            // أدلة مواجهة متاحة من المستودع
+            let confrontHtml = '';
+            if (gameState.unlockedEvidence.length > 0) {
+                gameState.unlockedEvidence.forEach(evId => {
+                    const ev = EVIDENCE_DB[evId];
+                    // إخفاء الشهادات اللفظية الخاصة بالشخص نفسه لمنع مواجهته بشهادته هو
+                    if (evId === 'tarek_testimony' && gameState.currentSuspect === 'tarek') return;
+                    if (evId === 'ip_linked_youssef' && gameState.currentSuspect === 'layla') return;
+                    if (evId === 'master_key_fingerprint' && gameState.currentSuspect === 'nada') return;
+
+                    confrontHtml += `
+                        <button class="confront-btn" onclick="confrontSuspect('${evId}')">
+                            💥 واجه بـ: ${ev.title}
+                        </button>
+                    `;
+                });
+            } else {
+                confrontHtml = '<span style="font-size: 0.8rem; color: var(--text-muted);">لا توجد أدلة مادية في مستودعك حالياً لمواجهته بها.</span>';
+            }
+
+            panel.innerHTML = `
+                <div class="room-header">
+                    <h2 class="room-title">👥 غرفة استجواب المشتبه بهم</h2>
+                </div>
+                
+                <div class="interrogation-panel">
+                    <div class="suspects-grid">
+                        ${tabsHtml}
+                    </div>
+                    
+                    <div class="dialogue-box" id="dialogue-box-content">
+                        ${dialogueHtml}
+                        
+                        <div class="dialogue-options">
+                            ${optionsHtml}
+                        </div>
+                    </div>
+
+                    <div class="evidence-confront-section">
+                        <span class="confront-title">⚖️ توجيه تهمة ومواجهة بالأدلة:</span>
+                        <div class="confront-grid">
+                            ${confrontHtml}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // اختيار مشتبه به للاستجواب
+        function selectSuspect(suspectId) {
+            gameState.currentSuspect = suspectId;
+            logToTerminal(`بدء استجواب: ${SUSPECTS_DB[suspectId].name}`, "info");
+            updateRoomUI();
+        }
+
+        // تحديد خيار الحوار العادي
+        function selectDialogueOption(targetState) {
+            gameState.dialogueStates[gameState.currentSuspect] = targetState;
+            updateRoomUI();
+            logToTerminal(`طرح سؤال على ${SUSPECTS_DB[gameState.currentSuspect].name}`, "info");
+        }
+
+        // مواجهة المشتبه به بدليل مادي محدد
+        function confrontSuspect(evidenceId) {
+            const suspect = gameState.currentSuspect;
+            const ev = EVIDENCE_DB[evidenceId];
+            
+            logToTerminal(`مواجهة ${SUSPECTS_DB[suspect].name} بدليل [${ev.title}]`, "warning");
+
+            let responseText = "";
+            let unlockedState = "";
+            let newEvidenceId = "";
+
+            // منطق فك خيوط التحقيق والمواجهة
+            if (suspect === 'tarek') {
+                if (evidenceId === 'access_badge_log' || evidenceId === 'arduino_bypass') {
+                    responseText = SUSPECTS_DB.tarek.dialogues.confronted_badge.text;
+                    unlockedState = "confronted_badge";
+                    newEvidenceId = "tarek_testimony";
+                } else {
+                    responseText = "طارق: هذا الدليل لا يثبت شيئاً ضدي. بطاقتي سرقت وأنا كنت طريح الفراش في المنزل. هل لديك دليل حقيقي يربطني بالتخريب الفعلي؟";
+                }
+            } 
+            else if (suspect === 'layla') {
+                if (evidenceId === 'suspicious_commit' || evidenceId === 'gpu_temp_log') {
+                    responseText = SUSPECTS_DB.layla.dialogues.confronted_commit.text;
+                    unlockedState = "confronted_commit";
+                    newEvidenceId = "ip_linked_youssef";
+                } else {
+                    responseText = "ليلى: أنا عالمة بيانات وأعرف خوادمي جيداً. هذا الدليل غير ذي صلة بعمليات التدريب المباشر للشبكة العصبية.";
+                }
+            } 
+            else if (suspect === 'nada') {
+                if (evidenceId === 'webhook_redirect' || evidenceId === 'external_network_log') {
+                    responseText = SUSPECTS_DB.nada.dialogues.confronted_webhook.text;
+                    unlockedState = "confronted_webhook";
+                    newEvidenceId = "master_key_fingerprint";
+                } else {
+                    responseText = "ندى: الويب-هوك يعمل كحلقة وصل وتغيير مساره مستحيل تقنياً بدون صلاحيات الماستر. هذا المستند لا يعطيني تفاصيل عمن تجاوز الأمان.";
+                }
+            } 
+            else if (suspect === 'youssef') {
+                if (evidenceId === 'tarek_testimony') {
+                    responseText = SUSPECTS_DB.youssef.dialogues.confronted_testimony.text;
+                    unlockedState = "confronted_testimony";
+                } else if (evidenceId === 'cctv_analysis') {
+                    responseText = SUSPECTS_DB.youssef.dialogues.confronted_cctv.text;
+                    unlockedState = "confronted_cctv";
+                } else if (evidenceId === 'master_key_fingerprint') {
+                    responseText = SUSPECTS_DB.youssef.dialogues.confronted_fingerprint.text;
+                    unlockedState = "confronted_fingerprint";
+                } else {
+                    responseText = "يوسف: محاولة يائسة يا حضرة المحقق. بصفتي المدير، يأتيني المئات من الموظفين والأوراق يومياً. هذا لا يربطني بملفات الاختراق المزعومة.";
+                }
+            }
+
+            // تحديث حالة الحوار للمتهم المعني
+            if (unlockedState) {
+                gameState.dialogueStates[suspect] = unlockedState;
+                playSound('success');
+                
+                // إذا نتج عن المواجهة كشف دليل جديد (شهادة شفوية جديدة)
+                if (newEvidenceId && !gameState.unlockedEvidence.includes(newEvidenceId)) {
+                    gameState.unlockedEvidence.push(newEvidenceId);
+                    logToTerminal(`شهادة جديدة مكتسبة! تم إضافة [${EVIDENCE_DB[newEvidenceId].title}] إلى مستودع الأدلة الرقمية.`, "system");
+                    showToast(`🔊 إفادة جديدة: ${EVIDENCE_DB[newEvidenceId].title}`);
+                    updateEvidenceUI();
+                }
+            } else {
+                playSound('error');
+            }
+
+            // عرض رد فعل المشتبه به في صندوق الحوار
+            const dialogueBox = document.getElementById('dialogue-box-content');
+            dialogueBox.innerHTML = `
+                <div class="dialogue-message detective">
+                    المحقق: واجهت المشتبه به بـ [${ev.title}] وطالبته بالتفسير المباشر!
+                </div>
+                <div class="dialogue-message suspect">
+                    <strong>${SUSPECTS_DB[suspect].name}:</strong><br>
+                    "${responseText}"
+                </div>
+                <div class="dialogue-options">
+                    <button class="dialogue-opt-btn" onclick="selectDialogueOption('init')">
+                        ↩️ العودة للقائمة الأساسية للأسئلة
+                    </button>
+                </div>
+            `;
+        }
+
+        // بناء لوحة الاستنتاج النهائي (Deduction Engine)
+        function renderDeductionRoom(panel) {
+            panel.innerHTML = `
+                <div class="room-header">
+                    <h2 class="room-title">⚠️ لوحة الاستنتاج النهائي وقفل الاتهام</h2>
+                </div>
+                <div class="room-description" style="border-color: var(--warning-color); background: rgba(255, 170, 0, 0.05);">
+                    قم بصياغة الاتهام الرسمي وسلسلة الأحداث التي أدت للتخريب. يجب أن تكون دقيقاً للغاية في التفاصيل، وأي خطأ سيؤدي لرفض الاتهام من قبل النيابة العامة والمحكمة الطبية لعدم كفاية الأدلة المتسلسلة.
+                </div>
+                
+                <div class="deduction-panel">
+                    <form class="deduction-form" onsubmit="submitDeduction(event)">
+                        
+                        <div class="deduction-group">
+                            <label for="accused-suspect">1. من هو الفاعل والمخرب الرئيسي للنظام؟</label>
+                            <select id="accused-suspect" required>
+                                <option value="">-- اختر المتهم الرئيسي --</option>
+                                <option value="tarek">المهندس طارق (Embedded systems)</option>
+                                <option value="layla">الدكتورة ليلى (Data Science)</option>
+                                <option value="nada">المهندسة ندى (DevOps)</option>
+                                <option value="youssef">الدكتور يوسف (Chief Medical Director)</option>
+                            </select>
+                        </div>
+
+                        <div class="deduction-group">
+                            <label for="accused-method">2. كيف حصل الجاني على صلاحية دخول الغرف الحساسة ليلة التخريب؟</label>
+                            <select id="accused-method" required>
+                                <option value="">-- اختر وسيلة التسلل --</option>
+                                <option value="own_badge">استخدم بطاقة عبوره الخاصة للمدير التنفيذي</option>
+                                <option value="stole_tarek">سرق بطاقة طارق (Badge 4402) بعد تشتيته في مكتبه صباحاً</option>
+                                <option value="hacked_readers">قام باختراق قارئ البطاقات الحيوية عن بعد</option>
+                                <option value="backdoor">دخل عبر الباب الخلفي للمنشأة مستغلاً غياب الحراسة</option>
+                            </select>
+                        </div>
+
+                        <div class="deduction-group">
+                            <label for="sabotage-step1">3. الخطوة الأولى: التخريب الفيزيائي في مختبر العتاد (Hardware Lab)</label>
+                            <select id="sabotage-step1" required>
+                                <option value="">-- حدد الإجراء الأول --</option>
+                                <option value="cut_wires">قطع أسلاك مستشعرات الأوكسجين لتوليد تنبيهات مستمرة</option>
+                                <option value="arduino_bypass">تجاوز نظام الأردوينو وتثبيت حالة استقرار وهمية للحساس D5</option>
+                                <option value="burn_board">حرق اللوحة الفيزيائية بالكامل برفع الجهد الكهربائي</option>
+                            </select>
+                        </div>
+
+                        <div class="deduction-group">
+                            <label for="sabotage-step2">4. الخطوة الثانية: التلاعب بالذكاء الاصطناعي في غرفة الخوادم (AI Server Room)</label>
+                            <select id="sabotage-step2" required>
+                                <option value="">-- حدد الإجراء الثاني --</option>
+                                <option value="poison_weights">تسميم أوزان نموذج CNN الطبي من طرفية مكتب الأمن (10.0.2.15)</option>
+                                <option value="delete_dataset">حذف ملفات الصور التدريبية للأورام نهائياً لمنع الاستدلال</option>
+                                <option value="shutdown_gpu">إغلاق وحدة معالجة الرسوميات وقطع التيار عنها</option>
+                            </select>
+                        </div>
+
+                        <div class="deduction-group">
+                            <label for="sabotage-step3">5. الخطوة الثالثة: الاختراق الشبكي وتمرير البيانات في مكتب DevOps</label>
+                            <select id="sabotage-step3" required>
+                                <option value="">-- حدد الإجراء الثالث --</option>
+                                <option value="disable_firewall">إيقاف تشغيل جدار حماية الشبكة الرئيسي لمرور الهجمات</option>
+                                <option value="reroute_n8n">إعادة توجيه ويب-هوك n8n لخادم تسريب خارجي باستخدام مفتاح الماستر</option>
+                                <option value="dns_poisoning">تسميم خوادم الـ DNS لتوجيه بريد المستشفى للخارج</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn-submit-deduction">🔐 تقديم تقرير الاتهام الرسمي وفحص التطابق</button>
+                    </form>
+                </div>
+            `;
+        }
+
+        // دالة التحقق من صحة الاستنتاج
+        function submitDeduction(event) {
+            event.preventDefault();
+            
+            const suspect = document.getElementById('accused-suspect').value;
+            const method = document.getElementById('accused-method').value;
+            const step1 = document.getElementById('sabotage-step1').value;
+            const step2 = document.getElementById('sabotage-step2').value;
+            const step3 = document.getElementById('sabotage-step3').value;
+
+            logToTerminal("جاري معالجة تقرير الاتهام ومطابقة الأدلة الجنائية المادية والشفوية...", "system");
+
+            // التحقق من الإجابات الصحيحة
+            const correctSuspect = "youssef";
+            const correctMethod = "stole_tarek";
+            const correctStep1 = "arduino_bypass";
+            const correctStep2 = "poison_weights";
+            const correctStep3 = "reroute_n8n";
+
+            let errors = [];
+
+            if (suspect !== correctSuspect) {
+                errors.push("المتهم الرئيسي المذكور في التقرير غير صحيح أو لا تدعمه شهادات كسر حجة الغياب الكافية.");
+            }
+            if (method !== correctMethod) {
+                errors.push("وسيلة تسلل الجاني للغرف ليلة أمس لا تتطابق مع تحليلات الكاميرات المسجلة لبيانات الطول والسرقة.");
+            }
+            if (step1 !== correctStep1) {
+                errors.push("الخطوة الجنائية الأولى (التخريب في مختبر العتاد) لا تطابق النبضات المرصودة بجهاز راسم الإشارة.");
+            }
+            if (step2 !== correctStep2) {
+                errors.push("الخطوة الجنائية الثانية (التخريب في خوادم الذكاء الاصطناعي) لا تتطابق مع عنوان مصدر اتصال الرفع المكتشف.");
+            }
+            if (step3 !== correctStep3) {
+                errors.push("الخطوة الجنائية الثالثة (توجيه الشبكة) لا تتفق مع نوع المفتاح الأمني وسجل تعديلات تدفق n8n.");
+            }
+
+            if (errors.length === 0) {
+                playSound('success');
+                logToTerminal("تطابق كامل! تم إثبات الاتهام بالأدلة الدامغة بنسبة 100%. جاري استعادة النظام...", "system");
+                showVictory();
+            } else {
+                playSound('error');
+                logToTerminal("فشل تطابق الأدلة! النيابة العامة رفضت تقريرك لوجود ثغرات فيه.", "error");
+                
+                // تقديم تلميح عشوائي لمساعدة اللاعب دون قفله
+                const randomError = errors[Math.floor(Math.random() * errors.length)];
+                logToTerminal(`تنبيه النيابة: ${randomError}`, "warning");
+                showToast(`❌ فشل الاتهام: ${randomError}`);
+            }
+        }
+
+        // إظهار نافذة الفوز النهائي
+        function showVictory() {
+            const overlay = document.getElementById('victory-overlay');
+            const explanation = document.getElementById('victory-explanation');
+            
+            explanation.innerHTML = `
+                <p>عمل رائع يا حضرة المحقق! لقد نجحت في كشف خيوط أكبر مؤامرة تخريب طبي حيوي في تاريخ المجمع.</p>
+                <br>
+                <p><strong>ملخص القضية الجنائية المعتمد:</strong></p>
+                <p style="text-align: right; line-height: 1.6; color: var(--accent-color);">
+                    قام <strong>الدكتور يوسف (المدير الطبي التنفيذي)</strong> بزيارة مكتب المهندس طارق صباحاً واستغلال خروجه لسرقة بطاقته الإلكترونية البديلة (Badge 4402). 
+                    في الساعة 21:10 دخل يوسف معمل العتاد وقام بتطبيق <strong>تجاوز الأردوينو على المنفذ D5</strong> لإصدار قراءات مستقرة مزيفة تخفي تدهور حالة المريض الحيوية. 
+                    بعدها توجه لغرفة الخوادم ورفع <strong>الأوزان المسممة لنموذج الذكاء الاصطناعي</strong> من داخل مكتب الأمن المغلق (10.0.2.15) والذي لا يدخله ليلًا سواه.
+                    وأخيرًا، قام باستخراج المفتاح الرئيسي البيومتري من خزنته الخاصة وقام <strong>بإعادة توجيه ويب-هوك n8n</strong> لإرسال بيانات المرضى لخادم خارجي (Tor) لبيعها لصالح شركة منافسة مقابل عمولات بملايين الدولارات.
+                </p>
+                <br>
+                <p style="color: var(--warning-color);">تم اعتقال الدكتور يوسف وتأمين نظام LifeShield v3 واسترجاع أوزان النموذج الأصلية لإنقاذ حياة المرضى.</p>
+            `;
+            
+            overlay.classList.add('active');
+        }
+
+        // إظهار وإخلاق نافذة المساعدة
+        function showHelp() {
+            document.getElementById('help-overlay').classList.add('active');
+        }
+
+        function closeHelp() {
+            document.getElementById('help-overlay').classList.remove('active');
+        }
+
+        // إعادة تشغيل اللعبة
+        function restartGame() {
+            document.getElementById('victory-overlay').classList.remove('active');
+            gameState = {
+                currentRoom: 'lobby',
+                unlockedEvidence: [],
+                currentSuspect: 'tarek',
+                confrontations: {
+                    tarek: {},
+                    layla: {},
+                    nada: {},
+                    youssef: {}
+                },
+                dialogueStates: {
+                    tarek: 'init',
+                    layla: 'init',
+                    nada: 'init',
+                    youssef: 'init'
+                }
+            };
+            changeRoom('lobby');
+            updateEvidenceUI();
+            logToTerminal("تمت إعادة تشغيل نظام التحقيق وتصفير السجلات بالكامل.", "info");
+        }
+
+        // رسالة منبثقة صغيرة (Toast Notifications)
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 5000);
+        }
+
+        // اختصار لوحة المفاتيح F1 للمساعدة
+        window.onkeydown = function(e) {
+            if (e.key === 'F1') {
+                e.preventDefault();
+                showHelp();
+            }
+        };
+    </script>
+</body>
+</html>
